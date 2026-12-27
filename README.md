@@ -1,3 +1,3 @@
 # AI 视频制作第二期
 
-[第一周 · 开营课件](https://realruian.github.io/ai-video-s2-pages/opening/)
+[打开课件](https://realruian.github.io/ai-video-s2-pages/) · 按 N 显示或收起讲稿。
