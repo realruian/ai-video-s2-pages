@@ -521,7 +521,16 @@ body.speaker{background:#e9e9e9}
 @media(max-width:960px){.speaker nav button{padding:6px}.speaker nav{gap:0}#notes header{gap:3px}}
 @media print{#notes{display:none!important}}
 
-.speaker nav{max-width:calc(var(--split) - 20px);overflow-x:auto}
+nav .folio,nav #toggleToc{display:none}
+nav{width:max-content;overflow:visible;scrollbar-width:none}
+nav:before{inset:0}
+.speaker nav{transform:translateX(-50%) scale(var(--nav-scale,1));transform-origin:bottom center}
+#notes header{flex-wrap:wrap;column-gap:6px}
+#notes #editNote{font-size:16px;padding:5px 10px}
+#scriptText{width:100%;min-height:0;border:0;resize:none;background:white;font-family:inherit;color:inherit;white-space:pre-wrap}
+#scriptText:not([readonly]){background:#fafafa;box-shadow:inset 3px 0 #333}
+#saveState{font-size:13px;color:#666}
+#notes footer{justify-content:space-between;flex-wrap:wrap}
 .speaker nav>*{flex-shrink:0}
 #divider{position:absolute;left:-10px;top:0;height:100%;width:20px;touch-action:none;cursor:col-resize;display:grid;place-items:center;z-index:30}
 #divider:before,#divider:after{content:"";position:absolute;background:#ccc;width:1px;height:100%}
@@ -532,9 +541,9 @@ body:has(.dragging){cursor:col-resize;user-select:none}
 </style>
 <aside id="notes" hidden>
 <div id="divider" role="separator" tabindex="0" aria-label="调整预览宽度" aria-orientation="vertical" title="左右拖动调整宽度，双击恢复默认"></div>
-<header><span id="counter"></span><b>演讲者注释</b><button id="smaller" title="减小字号">A−</button><button id="larger" title="增大字号">A+</button></header>
-<div id="scriptText" tabindex="0"></div>
-<footer id="upcoming"></footer>
+<header><span id="counter"></span><b>演讲者注释</b><button id="editNote" aria-pressed="false">编辑</button><button id="smaller" title="减小字号">A−</button><button id="larger" title="增大字号">A+</button></header>
+<textarea id="scriptText" readonly aria-label="本页演讲者注释" spellcheck="false"></textarea>
+<footer><span id="upcoming"></span><span id="saveState" role="status"></span></footer>
 </aside>
 <script>
 const scripts={"home": "来，咱们先开始啊。首先啊，欢迎各位同学来到咱们 AI 视频全能班，我叫田睿安，是咱们 AI 视频全能班的主讲老师。\n\n从今天开始，我们正课差不多是 4 周的时间，全日制，全天的课。官方的说法是从早上 10 点到晚上 6 点，但先跟大家提个醒，很有可能要到晚上 10 点，早 10 晚 10，很健康的作息，对吧？\n\n正课结束以后，咱们就进入找工作这个环节，老师一直陪到各位同学找到工作为止。所以真要按小时算的话，这 4 周的课，差不多顶得上平时两个月的量。满打满算，咱们要一起待两个多月。\n\n另外，这个是三楼，这个教室周一到周五全天是属于咱们的，一天 24 小时，门不会锁，灯也不会关，当然你走的时候得关啊。晚上你不想走，在这待着都行。我们老师一般也都是晚上 2 点、3 点才走，我们在 5 楼 505，所以你有问题随时来问，不用等上课时间，上面也随时来。\n\n好，那接下来进正题。先跟各位同学说说我自己的经历以及这门课是怎么来的。\n\n我是设计师出身。一开始我在广告公司做设计，后来到互联网公司，三家公司阿里、京东、美团，我在里面做设计师，到后面转行成产品经理。所以说，做广告、做设计、做产品这么多年，我其实从来没有一天是专门去做 AI 视频的。当然，也不可能有人专门去做 AI 视频，这个视频也就最近一年的事。所以 AI 视频这件事情，说实话，我也是从零开始。\n\n那你说老师，你一个没有做过 AI 视频的，怎么就跑来讲AI 视频的课了？包括这门课到底是怎么来的？\n\n在来开这门课之前，其实我一直在产品班做老师，我带着很多的同学转到 AI 产品经理。这里面呢，其实很奇怪，就有很多同学，专门去了这种做 AI 视频的公司，比如说这个九州，贾乃亮那个 MCN 叫什么来着；\n\n这些同学进了公司之后，其实一直跟我保持着持续的联系，他们会经常跟我们反馈一些公司的实际情况、内部情况。也就是我们所说的这个探路者，或者说是卧底，其实我们这边不是说上了课，咱们就互删微信不联系了。比如说上期有个同学跟我说，不想上班了，想在我这多学一会儿。我说我又不是你一毕业我就删你微信，我们之后要联系的。所以我们一直是处在一个长期关系的，\n\n这些同学给我反馈最多的，其实基本就一件事：现在整个 AI 漫剧、AI 视频制作行业的人才缺口非常大。\n\n不光是产品经理，更缺的其实是运营、AI 视频导演、AI 视频制作，也就是整个 AI 视频行业相关的从业人员都很缺。\n\n所以，当时我们已经有了开一门 AI 视频课的想法。\n\n但是，你们肯定也在网上刷到过，比如说 AI 漫剧、AI 视频这个行业是泡沫呀。包括有很多大家自己去做 AI 视频的账号，说入不敷出，收入都覆盖不了成本的。\n\n所以这其实就很割裂。网上一般都是一边倒的不看好；但是另一边呢，是我们真实在公司里面的卧底，给我们反馈的情报，说缺口非常大，这个行业欣欣向荣、蒸蒸日上。并且我自己做的那个账号，刚刚泊哥说的 LinkAI，其实里外里变现已经远远覆盖了我们的成本。所以说还挺割裂的，那到底是谁说得对呢？\n\n所以当时我就想，与其在这听别人说，不如我自己去看一看。\n\n开课之前，我作为主讲老师，我自己肯定得先去投简历、去面试，代替大家把这条路走一遍，踩踩坑。所以当时我决定，把我之前所有的 title，我在大厂所有的这个经历啊，全都拿掉，从零开始。我真的是打算踩到泥里面去，踩到这个行业里面去，一家一家地去面试。\n\n但是呢，问题又来了。当时我对 AI 视频这个行业其实完全没有了解，虽然我之前做过 AI 视频，但是本质上我不是专门做这个行业的人，那哪些公司在招人，企业到底要什么样的人，甚至是你的简历怎么写、作品集要不要做，我全都不知道。所以我其实也是一步一步来的。先给大家看几个数字。", "research": "这几个数字是什么意思呢？我们整个流程分几步？第一步，找岗位；第二步，扒 JD；第三步，拆能力；第四步，写简历；第五步，去面试，拿到 offer。然后我们一步一步拆开来讲。", "postings": "第一步，3000，就是找岗位。我们在全中国所有城市，只要是关于AI 视频的岗位，我们全都抓了下来，什么导演呀，编剧啊，运营啊，编辑啊，制作师，抽卡师，剪辑师，总之一共 3000 个。", "collection": "岗位找全了，第二步就是扒 JD。JD 其实就是岗位职责、任职要求，JD 里写的，就是这个企业真正要你干什么、要你会什么。比如说你到底是要会即梦、可灵，还是你得会 ComfyUI 的本地部署？你要会剪辑，还是你需要会镜头语言？你要会专业流程。这样的 JD，我们里外里一共收集了差不多 1 万条。", "analysis": "第三步，拆能力。我们把这 1 万条 JD 全部整理下来，放在表格里面去分析。", "skills": "最后整理出了 16 项最关键的能力。换句话说，这 16 项，其实就是行业要的人的样子。不管它 JD 里写得怎么五花八门，正着说反着说，其实要的就是这 16 项能力。\n\nOK，那这 16 项能力清楚了，第四步就是写简历，我就照着这 16 项去写简历。", "resume": "比如说这个，其实是我自己的。你可以看看，这个照片像我吗？完全不像我，对不对？那除了我之外呢，我们整个团队，或者说我带的小同学，一共写了 8 份简历，等于 8 个身份。每个简历的起点都不一样，比如说有 6 年经验的，也有应届的，本科的也有专科的，有的还在实习，我们得先去试一试，行业对于每一种起点，到底是什么反应。", "interviews": "那最后第五步，就是去面试。差不多从 9 月份正式开始，一个月的时间，我一家一家地去面，里外里一共面了差不多五六十场。", "pay": "最后一共拿了 8 个 offer。\n\n有三四线城市 15K 的，有一线城市 38K 的，也有我们传统意义上的互联网大厂，网易、拼多多的。\n\n所以说整个流程，还记得刚才说的吗？其实就一个月的时间，从零开始，从完全不了解这个行业到拿到 offer。这么快拿到结果，其实我们自己也没想到。\n\n我当时通过这一件事情，就能初步去判断，现在中国 关于 AI 视频这个行业，对于相关的人才缺得有多紧急。因为这个是我们之前去面产品经理、去面设计师，完全没有想到的情况，太快了，太顺利了。", "jobs": "包括我们现在做的第一期，同学们可能也关心他们的就业情况，也跟同学们说一下他们的整个就业情况，第一期一共是 5 个同学，基本在毕业的两周之内全都找到工作了。\n\n比如说：有专科的，1 万 5 还要加上提成，在杭州有两个；有 1 万 3 线上办公的有两个；还有 2 万，现在在武汉的。还有 18000，现在在重庆的。\n\n所以这就是我们整个开课前的经历。包括中间踩的坑、中间的要点，我们也都整理下来，沉淀下来了。所以今天我也想跟大家聊一下，不是作为一个旁观者的视角，而是我真真正正地去直面面试官、直面行业要求，拿到的一些信息。", "questions": "从 8 月份我们开始注意到这个行业，一直到现在这段时间，我们其实发现，整个 AI 视频的求职市场，真的跟我们之前想的很不一样。所以这一圈下来，我之前想的其实完全被推翻了。所以今天我主要讲三个事，给同学们回答三个问题。\n\n第一个，AI 视频是什么？\n\n第二个，哪些公司在招 AI 视频的人？为什么这么多公司都在招？\n\n第三个，企业到底要什么样的人？换句话说，我们怎么样进入这个行业？", "market": "首先来说第一个啊，AI 视频到底是个什么玩意。咱们先从这里面最火的 AI 漫剧说起。\n\n这个词呢，大家肯定都不陌生。你刷抖音、刷红果，一集一两分钟，一集接一集往下刷，几十集、上百集，有动画画风的，也有看着跟真人演的一样的。什么我重生了、我有系统、我种田了，对不对？大家肯定都看过。\n\n［互动点］在座的，有多少同学刷过这种剧？\n\n但其实 AI 漫剧这个东西，是从哪来的呢，其实就是前几年，2023、2024 年那会儿，大家在抖音上刷到的，那种真人拍的短剧。一集一两分钟，竖屏，霸总、豪门、重生，各位同学应该都刷到过。这种剧跟我们以前在电视台看的电视剧不一样，它不需要什么明星，成本也很低，找几个演员、租个场地，甚至就公司楼下随便一拍，几天就能拍完一部。并且因为不是大公司拍的嘛，也不需要什么广电去审查，所以它的剧情也很敢写、敢演，大家都很喜欢看。就这么一个东西，到了 2024 年，整个微短剧的市场规模已经做到了 500 多个亿，第一次超过了全国电影一整年的票房。", "produce": "但是呢，自从 AI 来了之后，发现这个事就不太对了。为什么呢？因为大家发现，这种剧，好像不用拍了，让 AI 来做就行。它那几个优点：什么剧情敢写呀，演员成本低呀，还有演员好看呀，AI 已经完全能覆盖了，甚至有点超越了。\n\n为什么我说 AI 漫剧这个行业非常新呢？因为它其实是从 2025 年下半年才开始发展的，到现在一年时间都不到。到了今年年初，横店、郑州那边，一大批真人短剧的剧组直接停工了，取而代之的，是一群坐在电脑前敲提示词的人。成本比真人拍的低了七到九成，原来一两个月才能拍完的东西，现在几天就能做出来。", "formats": "所以你会发现，这个行业现在非常非常热门，并且观众也很接受这种形式。那这个时候，大家就又发现了一件事：观众爱看 AI，接受 AI，那除了用 AI 做短剧、漫剧，其他的是不是也能用 AI 做？比如说最近抖音上很火的方桃子，大家可能都刷到过。她完全就是一个 AI 人，不是真人。但是你去看，她现在已经接了很多广告，观众也非常喜闻乐见。也就是说，大家甚至已经能接受一个 AI 人，来给你推荐一部手机，或者一款化妆品了。\n\n所以演进到现在，我们这门课为什么要叫 AI 视频全能班，因为漫剧只是其中一部分。准确点来说，这个行业做的其实是 AI 视频生成。除了刚才说的红果上的剧，你在抖音上刷到的那些 AI 广告、带货视频、知识科普、人物传记，这些我们后面都会讲，都是可以通过 AI 视频的形式去做的。\n\n所以回到第一个问题，AI 视频是什么？是不是只能做漫剧？完全不是。你们学完之后，漫剧能做，广告能做，带货视频也能做，只要是 AI 视频生成的岗位，都可以去投递，都可以去上班。并且，能去的公司也是不一样的。", "netease": "再来说第二个啊，为什么现在这么多公司都在招 AI 视频的人？我举几个我面试过的典型公司的例子：\n\n第一家，网易。网易大家都知道，做游戏的，底下有自己的游戏社区，叫网易大神，玩《梦幻西游》《大话西游》《逆水寒》这些游戏的玩家，都在上面聊天、发帖、看内容。\n\n网易做漫剧，不是想靠漫剧赚钱，它是把漫剧当成一个工具，一个抓住自己游戏用户的工具。一个玩家，不可能一天二十四小时都在玩游戏，不玩的时候，就去刷抖音、刷红果、看漫剧。所以网易就想明白了，与其让玩家跑到别的平台去看漫剧，不如自己来做。玩家留在自己的社区里看漫剧，再给他发点福利，他就回到游戏里去了。\n\n所以网易做 AI 漫剧，要的就是把自己的玩家留在自己的平台上。", "pdd": "第二家，拼多多。拼多多做的，就是我们在抖音上能刷到的那种信息流 AI 广告，比如《疯狂水世界》、还有《狙击鸭》。它不是干巴巴地跟你介绍东西，而是先给你演一段，有人物、有钩子、有冲突，你一不小心就看进去了，看到最后，才让你点进去。拼多多在海外的电商平台 Temu，投的就是这种视频。\n\n所以拼多多做 AI 视频，要的就是让人看完以后下单。", "bain": "第三家，深圳的佰内科技。这家公司是做数据服务的，手上有大量的显卡，平时就拿这些卡对外提供 token 服务。这个服务白天大家都在用，一到晚上基本上就没人用了，机器放着不用，就是白白在烧钱。所以他们就把晚上闲着的显卡拿来做漫剧。而且手里有卡，可以自己跑开源的模型，跟别的漫剧团队一比，就多了一个成本上的优势。\n\n所以各位同学来看一下，这三家公司，一家做游戏的，一家做电商的，一家做数据服务的，基本上八竿子打不着，目的也完全不一样。但是它们最后选的，都是同一种形式，就是 AI 视频。说到底，要的就是一样东西，流量。而这种视频，要得又多又快，真人拍不过来，那就只能招会用 AI 做视频的人。\n\n所以对我们来说，现在的 AI 视频，其实是一个非常好的机会。", "firms": "| 公司类型 | 例子 | 招人做什么 |\n\n|-|-|-|\n\n| 漫剧公司 | 掌中云、刚刚好影业、九州、崧果 | 做红果上的漫剧、AI 剧 |\n\n| 互联网大厂 | 拼多多、网易、字节跳动、快手 | 自己做广告、带货视频、漫剧 |\n\n| 游戏公司 | 途游游戏、米哈游、网易游戏 | 做游戏的宣传视频 |\n\n| 营销公司、广告公司、MCN | 兑吧、蓝色光标、无忧传媒 | 做 AI 广告、做剧 |\n\n| 出海公司 | ReelShort、DramaBox | 做海外 AI 剧 |\n\n| 算力、云服务公司 | 阿里云、火山引擎、腾讯云 | 用闲置算力自己做漫剧 |", "roles": "再来往下。这么多公司，做游戏的、做电商的、做数据服务的，全都冲进来招人。你会发现，不管是岗位名字、岗位职责，还是薪资、工作要求，基本上各招各的，没有一家是统一的。光是岗位名字，就五花八门，有叫 AI 视频导演的，有叫 AI 漫剧负责人的，有叫 AI 制作组长的，有叫 AIGC 视频制作的，还有叫 AI 内容运营的。\n\n但是你说老师，这么乱的一个情况，或者说这么浑浊的这么一个市场现状，这不就是很多同学最担心的：有没有风险？那为什么我又说它是个好机会呢？原因在于呢，乱对于企业来说，确实是个麻烦事；但是对于我们求职者来说，乱就代表了没有标准，没有标准就没有统一定价。换句话说，谁先进去，谁就能参与制定标准。这个就是对于我们候选人来说，一个大的机会。\n\n但是乱不代表没有规则，乱不代表没有规律。", "expect": "下面来再跟大家讲讲我对咱们第二期的期待。跟大家说句实话，我们这门课其实经历了还挺大的调整的，我们这门课比如说第一期其实本质上来说，并不是为了让各位同学做号，并不是为了让大家做自媒体，大家要先明确这件事情。做自媒体真的能养活自己吗？可以，但是除非是你要有自己的生意，你有自己的本职工作，只靠变现这件事情很难能纯养活自己。\n\n本质上，我们全部的精力都是压在大家求职就业上的。虽然我自己做了一个 2 万 5 粉丝的账号，欣宇老师也有一个 5 万多粉丝的账号，我们的账号是可以去变现、接商单的。包括我的小红书，虽然粉丝量不多，但我一个月猛接能接 1 万块钱，但是，其实我们俩的号都做了很久，我在小红书上做了两年，欣宇老师也做了一年的时间。所以第一期也没有想着主力的目标是让同学们去做自己的自媒体账号，反而是压在了求职就业上。我当把这个课开起来之后，真的带同学们去做了，发现原来做一个账号，做一个千万播放的视频，做一个10万粉丝账号这么简单。", "journey": "比如说第一期我们一个同学，她呢，其实就是刚毕业的一个小女生，完全零基础，从今年 6 月份毕业到 10 月份来我们这报课，也没上过班，之前也没有什么实习经历，什么都没有，也没做过 AI 视频，是从零开始学的。\n\n但是他在毕业后的一周左右时间，其实就做出了一个 1 万粉丝的账号，然后跟我说：“田哥，我不想找工作了，我想好好的做自己的这个号。”那我跟他说也可以对吧？但比如说，这周你的简历可以晚几天交呀。只不过我一直持续带你，我当时想的就是，你可能上班比别的同学晚一会儿，晚一个月两个月。因为我知道纯做自媒体其实不能养活自己，而且，如果你真的 all in 自媒体，除非你有自己的事儿把它当一个副业，如果全职做的话，其实整个人会很焦虑的。\n\n但是这个得让他去慢慢体会，他做出了一个账号，我其实没有资格去说他，所以我就想着顶多晚一点呗。\n\n结果过了一周的时间，跟我说他这一周非常焦虑，每天都在盯着自己的账号数据，一天恨不得要刷新抖音 100 次，说：“田哥，我还是继续找工作吧。”我说可以，没问题，我继续带你，但没想到就 3 天时间，直接就上班了，为什么？就是因为他的账号。\n\n所以这个是开着课的过程中就发现了一些的玩法，我的新的发现，所以这个各位同学你们一定要坚信，这个课给你们上的过程当中，我一定会改，一定会改新的玩法，不管是 AI 的更新，还是新的玩法出现了，新的领域出现了，新的视频类型出现了，我可能立刻就让你们做，直接我就点题，你们就开始给我做。因为很有可能一个视频的热度来了，说过去就过去，这波流量砸过来了，你能不能接住？接住就接住，接不住就过去了。等下一个什么时候就好说。你要能等，咱们就等。\n\n所以说回来，我们这一期课程的安排也是围绕着两个方向，两个可能性，一个是你的流量，你的自媒体，另一个就是求职就业；下面来看一下我们第二期的课程是怎么安排的。", "week1": "第一周  基础周\n\n周一　开营与环境搭建\n开营、课程介绍与行业现状、飞书文档、知识库、妙记、软件安装与自我介绍\n\n周二　AI 发展史与智能体\nAI 发展史、AI 影像发展史与原理、Codex 入门与工具调用、Codex 与 Ego Lite 协作\n\n周三　AI 视频基础\nLibTV 画布与节点、模型选择与文生视频、打斗场景的提示词与运镜、优化提示词、修改作品\n\n周四　AI 视频进阶\n动漫画风与生图模型、角色设计与首帧构图、图生视频与多模态参考、音频优化与作品讲评\n\n周五　账号创建\n注册账号与实名认证、账号设置与平台规则、对标分析与主页设计、作品发布与 AI 标识", "week2": "第二周  实战周\n\n周一　AI 音乐创作与改编\nSuno 入门与案例分析、歌词、曲风与音色、改编歌曲、分离人声、歌曲试听与修改\n\n周二　AI 乐队与音乐 MV\n虚拟歌手与乐队设计、角色造型与舞台设计、口型同步与动作设计、多机位剪辑与卡点\n\n周三　AI 剪辑与口播视频\n剪映时间线与轨道、口播稿、录音与配音、粗剪、字幕与配乐、用 Codex 调整节奏\n\n周四　AI 动效与自动化剪辑\nCodex 编程与工具联动、文字动效与动态图表、数字人口播与动效同步、飞书智能选题库\n\n周五　平台规则与数据分析\n平台推荐与流量分发、版权、违规与申诉、分析播放和互动数据、第 2、3 个账号首次发布", "week3": "第三周  进阶周\n\n周一　AI 漫剧全流程（上）\n选择小说、核查版权、改编小说、写分集大纲、剧本围读与人物设定、建立项目资产库\n\n周二　AI 漫剧全流程（下）\n镜头语言与景别、分镜设计与镜头衔接、生成视频与角色配音、剪辑、审片与补镜\n\n周三　热点二创与创意视频\n热点检索与趋势分析、筛选热点、写二创脚本、动作迁移与风格转换、第 4 个账号首次发布\n\n周四　AI 人物故事与纪录片\n人物选题与资料查证、故事转折与解说稿、还原人物和历史场景、旁白、配乐与剪辑\n\n周五　虚拟访谈与综合创作\n访谈定位与问题设计、角色对白与机位设计、配音与多机位剪辑、第 5 个账号首次发布", "week4": "第四周  运营周\n\n周一　流量增长与爆款分析\n用户心理与情绪共鸣、拆解热门视频前 5 秒、改写并对比视频开头、发布作品、更新选题库\n\n周二　选题策划与内容创新\n口播结构与剧情反转、选题改编与系列策划、评审创意、修改脚本、作品制作、讲评与发布\n\n周三　封面设计与作品发布\n封面构图与视觉层级、标题、标签与发布时间、对比不同封面方案、多平台发布与评论互动\n\n周四　数据复盘与账号优化\n对比 5 个账号的数据、分析完播率与转粉率、修改文案、画面与节奏、对比数据、筛选重点账号\n\n周五　商业变现与结课\n广告商单与流量收益、客户沟通、报价与交付、投流预算与模拟接单、代表作展示与结课复盘"};
@@ -547,6 +556,8 @@ function previewWidth(){
  document.body.style.setProperty('--split',value*w+'px');
  for(const [attr,n] of Object.entries({min:low,max:high,now:value}))
   $('#divider').setAttribute('aria-value'+attr,Math.round(n*100));
+ const nav=$('nav');
+ nav.style.setProperty('--nav-scale',Math.min(1,(w*value-22)/Math.max(1,nav.offsetWidth)));
  return Math.max(1,w*value-28);
 }
 function setupDivider(){
@@ -577,25 +588,61 @@ function changeSize(delta){
  size=Math.min(40,Math.max(16,size+delta));
  $('#scriptText').style.fontSize=size+'px';
 }
+const localNotes=new Map();
+const draftKey=id=>'ai-s2.opening.notes.v1.'+id;
+function setEditing(edit){
+ const box=$('#scriptText');
+ box.readOnly=!edit;
+ $('#editNote').textContent=edit?'完成':'编辑';
+ $('#editNote').setAttribute('aria-pressed',String(edit));
+ if(edit)box.focus({preventScroll:true});
+ else box.blur();
+}
+function bindEditor(){
+ const box=$('#scriptText');
+ $('#editNote').onclick=()=>setEditing(box.readOnly);
+ box.oninput=()=>{
+  const id=slides[notePage].id;
+  localNotes.set(id,box.value);
+  try{
+   localStorage.setItem(draftKey(id),box.value);
+   $('#saveState').textContent='已保存到此浏览器';
+  }catch{$('#saveState').textContent='仅本次有效，刷新前请复制'}
+ };
+ box.onkeydown=e=>{
+  if(box.readOnly)return;
+  e.stopPropagation();
+  if(!e.isComposing&&(e.key==='Escape'||((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='s'))){
+   e.preventDefault();setEditing(false);
+  }
+ };
+ for(const name of ['touchstart','touchend'])box.addEventListener(name,e=>e.stopPropagation());
+}
 function syncNotes(){
  if(!dual||active===notePage)return;
  const box=$('#scriptText');
  positions.set(notePage,box.scrollTop);
  notePage=active;
  $('#counter').textContent=String(active+1).padStart(2,'0')+' / '+slides.length;
- box.textContent=scripts[slides[active].id];
+ setEditing(false);
+ const id=slides[active].id;
+ let stored=null;
+ try{stored=localStorage.getItem(draftKey(id))}catch{}
+ box.value=localNotes.get(id)??stored??scripts[id];
+ $('#saveState').textContent=stored===box.value?'已保存到此浏览器':localNotes.has(id)?'仅本次有效，刷新前请复制':'';
  const next=slides[active+1];
  $('#upcoming').textContent=next?'下一页　'+(next.querySelector('h2')?.textContent||next.getAttribute('aria-label')||next.id):'已到最后一页';
  box.scrollTop=positions.get(active)||0;
 }
 function setupNotes(){
- setupDivider();
+ setupDivider();bindEditor();
  document.body.classList.add('speaker');
  $('#notes').hidden=false;
  $('#smaller').onclick=()=>changeSize(-2);
  $('#larger').onclick=()=>changeSize(2);
  changeSize(0);
  document.addEventListener('keydown',e=>{
+ if(e.target===$('#scriptText')&&!e.target.readOnly)return;
  if(dual&&(e.key==='ArrowDown'||e.key==='ArrowUp')){
  e.preventDefault();e.stopImmediatePropagation();
  $('#scriptText').scrollBy({top:(e.key==='ArrowDown'?1:-1)*size*5.25});
