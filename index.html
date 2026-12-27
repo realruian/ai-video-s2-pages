@@ -332,7 +332,20 @@ body:not(.with-toc) #growth .stage,body:not(.with-toc) #brief .stage{top:225px}
 .roles{grid-template-columns:1fr 1fr;gap:32px;align-items:start}.track small:after{top:calc(1.4em + 30px)}.track small{line-height:1.4}
 #journey .stage{display:flex;align-items:center}.track{flex:1;grid-template-columns:repeat(4,minmax(0,1fr))}
 </style>
-</head>
+<style>
+body.cover:not(.dual):not(.audience) nav{
+ opacity:1;bottom:calc(50% - var(--s)*480px);margin:0;
+ transform:translate(-50%,50%);padding:5px 7px;gap:0;background:#181818
+}
+body.cover:not(.dual) nav :is(#prev,#next,#full){display:none}
+body.cover:not(.dual) nav button{font-size:15px;padding:8px 18px}
+body.cover:not(.dual) #openScreen{border-left:1px solid #535353}
+body.cover:not(.dual) #openScreen:before{content:"";display:inline-block;width:15px;height:10px;border:1.4px solid currentColor;margin-right:9px;vertical-align:0;box-shadow:0 5px 0 -4px white}
+body.cover:not(.dual) #openScreen{display:block}
+body.cover:not(.dual) #noteToggle:before{content:"";display:inline-block;width:15px;height:12px;border:1.4px solid currentColor;margin-right:9px;box-shadow:inset -5px 0 #181818,inset -6px 0 white}
+body.cover:not(.dual) #noteToggle{display:block}
+@media(max-width:500px){body.cover:not(.dual) nav button{font-size:13px;padding:6px 10px}}
+</style></head>
 <body>
 <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4l8 8-8 8"/></symbol>
@@ -502,7 +515,7 @@ body:not(.with-toc) #growth .stage,body:not(.with-toc) #brief .stage{top:225px}
   <button id="prev" class="prev" title="上一页" aria-label="上一页"><svg class="icon"><use href="#arrow"/></svg></button>
   <button id="next" title="下一页" aria-label="下一页"><svg class="icon"><use href="#arrow"/></svg></button>
   <button id="full" title="全屏 F" aria-label="全屏"><svg class="icon"><use href="#expand"/></svg></button>
-  <button id="noteToggle">注释 N</button><button hidden id="openScreen">打开观众屏</button>
+  <button id="noteToggle">演讲者模式</button><button id="openScreen">开启副屏</button>
 </nav>
 <div id="tip" hidden role="status">请从浏览器菜单进入全屏模式</div>
 <style>
@@ -769,8 +782,8 @@ function toggleNotes(){
  document.body.classList.toggle('speaker',dual);
  document.body.classList.toggle('dual',dual);
  $('#notes').hidden=!dual;
- $('#openScreen').hidden=!dual;
- $('#noteToggle').textContent=dual?'收起注释 N':'注释 N';
+
+ $('#noteToggle').textContent=dual?'收起注释 N':'演讲者模式';
  if(!initialized){initialized=true;setupNotes()}
  fit();syncNotes();
 }
@@ -781,7 +794,7 @@ document.addEventListener('keydown',e=>{
 if(!audience){
   
   
-  $('#openScreen').onclick=()=>{
+  $('#openScreen').onclick=()=>{if(!dual)toggleNotes();
     const url=new URL(location.pathname,location.origin);
     url.searchParams.set('view','audience');url.searchParams.set('session',channel);url.searchParams.set('page',active+1);
     window.open(url.href,'screen_'+channel,'popup,width=1280,height=720');
