@@ -1,10 +1,15 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><title>AI 视频制作第二期</title>
 <style>body{margin:0;background:#f7f7f7;color:#171717;font:16px/1.6 system-ui,sans-serif;display:grid;min-height:100dvh;place-items:center}article{width:min(84vw,630px)}small{letter-spacing:.1em}h1{font-size:clamp(32px,5vw,62px);margin:.25em 0;letter-spacing:-.035em}p{color:#555}a{color:inherit}</style>
-<article><small>第一周　/　周一</small><h1>AI 视频制作第二期</h1><p id="status">请使用完整的课件链接打开。</p><a href="https://github.com/realruian/ai-video-s2#opening">从私有课件库进入 ↗</a></article>
+<article><small>第一周　/　周一</small><h1>AI 视频制作第二期</h1><p id="status">正在打开课件…</p><a href="opening/">直接打开课件 ↗</a></article>
 <script>
 (async()=>{
 const m=location.hash.match(/^#([ta])\.([A-Za-z0-9_-]{43})$/);
-if(!m)return;
+if(!m||m[1]==='a'){
+ const url=new URL('opening/',location.href);
+ url.search=location.search;
+ location.replace(url.href);
+ return;
+}
 const label=document.querySelector('#status');
 label.textContent='正在加载开营课件…';
 try{
